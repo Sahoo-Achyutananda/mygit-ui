@@ -15,8 +15,8 @@ function App() {
       <Route element={<PrivateRoute />}>
         <Route path="/" element={<Dashboard />} />
         <Route path="/new" element={<NewRepo />} />
-        <Route path="/:owner/:repo" element={<RepoPage />} />
         <Route path="/:owner/:repo/commits" element={<CommitsPage />} />
+        <Route path="/:owner/:repo/*" element={<RepoPage />} />
       </Route>
     </Routes>
   );

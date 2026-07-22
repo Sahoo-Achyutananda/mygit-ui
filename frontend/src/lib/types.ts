@@ -4,3 +4,9 @@ export interface Repo {
   ownerId: number;
   createdAt: string;
 }
+
+export interface TreeEntry {
+  mode: string;
+  name: string;
+  hash: string;
+}

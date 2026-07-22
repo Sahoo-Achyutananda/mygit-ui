@@ -18,5 +18,6 @@ export function getApiErrorMessage(err: unknown): string {
     if (typeof data?.error === "string") return data.error;
     if (data?.error) return JSON.stringify(data.error);
   }
+  if (err instanceof Error) return err.message;
   return "Something went wrong";
 }
