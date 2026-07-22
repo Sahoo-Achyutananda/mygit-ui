@@ -3,6 +3,8 @@ import { Link, useParams } from "react-router-dom";
 import { formatDistanceToNow } from "date-fns";
 import { getApiErrorMessage } from "../lib/api";
 import { getCommits, type Commit } from "../lib/commits";
+import { Loading } from "../components/Loading";
+import { ErrorState } from "../components/ErrorState";
 
 export function CommitsPage() {
   const { owner, repo } = useParams();
@@ -29,7 +31,8 @@ export function CommitsPage() {
         <span>commits</span>
       </nav>
 
-      {error && <p className="text-sm text-[var(--color-danger)]">{error}</p>}
+      {!commits && !error && <Loading />}
+      {error && <ErrorState message={error} />}
 
       {commits && commits.length === 0 && (
         <p className="text-sm text-[var(--color-text-muted)]">

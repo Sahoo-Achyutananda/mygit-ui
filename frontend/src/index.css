@@ -26,6 +26,31 @@
   }
 }
 
+/* Manual overrides win over system preference — see ThemeContext */
+:root[data-theme="light"] {
+  --color-bg: #faf9f5;
+  --color-surface: #ffffff;
+  --color-border: #e5e4df;
+  --color-text: #2d2d2a;
+  --color-text-muted: #6b6b66;
+  --color-accent: #2a6f4b;
+  --color-accent-hover: #1f5a3c;
+  --color-accent-bg: rgba(42, 111, 75, 0.08);
+  --color-danger: #c0392b;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #262624;
+  --color-surface: #2f2e2b;
+  --color-border: #45443f;
+  --color-text: #f5f4ef;
+  --color-text-muted: #a8a79f;
+  --color-accent: #3da873;
+  --color-accent-hover: #4fbf84;
+  --color-accent-bg: rgba(61, 168, 115, 0.12);
+  --color-danger: #e06c5a;
+}
+
 body {
   background: var(--color-bg);
   color: var(--color-text);

@@ -1,11 +1,13 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useToast } from "../context/ToastContext";
 import { api, getApiErrorMessage } from "../lib/api";
 import type { Repo } from "../lib/types";
 
 export function NewRepo() {
   const { username } = useAuth();
+  const { showToast } = useToast();
   const navigate = useNavigate();
   const [name, setName] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -17,6 +19,7 @@ export function NewRepo() {
     setLoading(true);
     try {
       const res = await api.post<Repo>("/repos", { name });
+      showToast(`Repository "${res.data.name}" created`);
       navigate(`/${username}/${res.data.name}`);
     } catch (err) {
       setError(getApiErrorMessage(err));

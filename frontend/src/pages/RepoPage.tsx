@@ -2,9 +2,13 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import { FolderIcon, FileIcon } from "../components/icons";
+import { Loading } from "../components/Loading";
+import { ErrorState } from "../components/ErrorState";
+import { CodeBlock } from "../components/CodeBlock";
 import { getApiErrorMessage } from "../lib/api";
 import { isDir, resolvePath, getBlob, type ResolvedPath } from "../lib/repo";
 import { highlight } from "../lib/highlight";
+import { colorForFilename } from "../lib/fileColors";
 
 export function RepoPage() {
   const { owner, repo, "*": splat } = useParams();
@@ -60,6 +64,8 @@ export function RepoPage() {
       ? highlight(blob, fileName)
       : null;
 
+  const loading = !resolved && !empty && !error;
+
   return (
     <div className="mx-auto mt-16 w-full max-w-3xl px-4">
       <div className="mb-4 flex items-center justify-between">
@@ -90,7 +96,8 @@ export function RepoPage() {
         </Link>
       </div>
 
-      {error && <p className="text-sm text-[var(--color-danger)]">{error}</p>}
+      {loading && <Loading />}
+      {error && <ErrorState message={error} />}
       {empty && (
         <p className="text-sm text-[var(--color-text-muted)]">
           This repository is empty — no commits yet.
@@ -117,7 +124,18 @@ export function RepoPage() {
                     to={`/${owner}/${repo}/${[...segments, entry.name].join("/")}`}
                     className="flex items-center gap-2 text-[var(--color-text)] hover:text-[var(--color-accent)]"
                   >
-                    {isDir(entry) ? <FolderIcon /> : <FileIcon />}
+                    {isDir(entry) ? (
+                      <FolderIcon />
+                    ) : (
+                      <span className="flex items-center gap-2">
+                        <span
+                          className="h-2 w-2 shrink-0 rounded-full"
+                          style={{ background: colorForFilename(entry.name) }}
+                          aria-hidden="true"
+                        />
+                        <FileIcon />
+                      </span>
+                    )}
                     {entry.name}
                   </Link>
                 </td>
@@ -127,30 +145,9 @@ export function RepoPage() {
         </table>
       )}
 
-      {resolved?.type === "file" && blob !== null && (
-        <div>
-          <div className="mb-2 flex items-center gap-4 text-xs text-[var(--color-text-muted)]">
-            <span>{formatSize(blob.length)}</span>
-            <span>{blob.length === 0 ? 0 : blob.split("\n").length} lines</span>
-            {highlighted?.language && (
-              <span className="uppercase">{highlighted.language}</span>
-            )}
-          </div>
-          <pre className="overflow-x-auto rounded-lg border border-[var(--color-border)] p-4 text-sm">
-            <code
-              className={
-                highlighted?.language ? `language-${highlighted.language}` : undefined
-              }
-              dangerouslySetInnerHTML={{ __html: highlighted?.html ?? "" }}
-            />
-          </pre>
-        </div>
+      {resolved?.type === "file" && blob !== null && highlighted && (
+        <CodeBlock code={blob} html={highlighted.html} language={highlighted.language} />
       )}
     </div>
   );
-}
-
-function formatSize(bytes: number): string {
-  if (bytes < 1024) return `${bytes} B`;
-  return `${(bytes / 1024).toFixed(1)} KB`;
 }
