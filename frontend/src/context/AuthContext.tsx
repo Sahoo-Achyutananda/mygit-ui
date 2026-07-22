@@ -3,6 +3,7 @@ import { api } from "../lib/api";
 
 interface AuthContextValue {
   token: string | null;
+  username: string | null;
   isAuthenticated: boolean;
   login: (username: string, password: string) => Promise<void>;
   register: (username: string, email: string, password: string) => Promise<void>;
@@ -15,6 +16,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() =>
     localStorage.getItem("token")
   );
+  const [username, setUsername] = useState<string | null>(() =>
+    localStorage.getItem("username")
+  );
 
   async function login(username: string, password: string) {
     const res = await api.post<{ token: string }>("/auth/login", {
@@ -22,7 +26,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       password,
     });
     localStorage.setItem("token", res.data.token);
+    localStorage.setItem("username", username);
     setToken(res.data.token);
+    setUsername(username);
   }
 
   async function register(username: string, email: string, password: string) {
@@ -31,12 +37,14 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   function logout() {
     localStorage.removeItem("token");
+    localStorage.removeItem("username");
     setToken(null);
+    setUsername(null);
   }
 
   return (
     <AuthContext.Provider
-      value={{ token, isAuthenticated: !!token, login, register, logout }}
+      value={{ token, username, isAuthenticated: !!token, login, register, logout }}
     >
       {children}
     </AuthContext.Provider>

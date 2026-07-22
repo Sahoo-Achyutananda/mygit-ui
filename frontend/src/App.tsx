@@ -3,6 +3,7 @@ import { PrivateRoute } from "./components/PrivateRoute";
 import { Login } from "./pages/Login";
 import { Register } from "./pages/Register";
 import { Dashboard } from "./pages/Dashboard";
+import { NewRepo } from "./pages/NewRepo";
 import { RepoPage } from "./pages/RepoPage";
 import { CommitsPage } from "./pages/CommitsPage";
 
@@ -13,6 +14,7 @@ function App() {
       <Route path="/register" element={<Register />} />
       <Route element={<PrivateRoute />}>
         <Route path="/" element={<Dashboard />} />
+        <Route path="/new" element={<NewRepo />} />
         <Route path="/:owner/:repo" element={<RepoPage />} />
         <Route path="/:owner/:repo/commits" element={<CommitsPage />} />
       </Route>
