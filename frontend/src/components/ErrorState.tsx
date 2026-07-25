@@ -1,6 +1,9 @@
+import { AlertIcon } from "./icons";
+
 export function ErrorState({ message }: { message: string }) {
   return (
-    <div className="rounded-lg border border-[var(--color-danger)] bg-[var(--color-surface)] px-4 py-3 text-sm text-[var(--color-danger)]">
+    <div className="flex items-center gap-2 rounded-md border border-[var(--color-danger)] bg-[var(--color-danger)]/10 px-4 py-3 text-sm text-[var(--color-danger)]">
+      <AlertIcon />
       {message}
     </div>
   );

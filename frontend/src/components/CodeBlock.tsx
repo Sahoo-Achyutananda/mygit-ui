@@ -33,7 +33,7 @@ export function CodeBlock({ code, html, language }: CodeBlockProps) {
           {copied ? "Copied" : "Copy"}
         </button>
       </div>
-      <div className="flex overflow-x-auto rounded-lg border border-[var(--color-border)] text-sm">
+      <div className="flex overflow-x-auto rounded-md border border-[var(--color-border)] text-sm">
         <pre
           aria-hidden="true"
           className="select-none whitespace-pre px-3 py-4 text-right text-[var(--color-text-muted)]"

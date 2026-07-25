@@ -4,7 +4,7 @@ export function Loading() {
       {[0, 1, 2].map((i) => (
         <div
           key={i}
-          className="h-12 animate-pulse rounded-lg bg-[var(--color-border)] opacity-50"
+          className="h-12 animate-pulse rounded-md bg-[var(--color-border)] opacity-50"
         />
       ))}
     </div>
